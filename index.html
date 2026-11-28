@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IAA — ضبط معدات ومروحيات عسكرية غير مصرح بها / المطار الحربي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0d0f0b; --bg2:#15180f; --panel:#181c12; --panel2:#20261a;
+    --line:rgba(165,156,128,.2); --line2:rgba(255,255,255,.055);
+    --ink:#f3efe3; --muted:#b3ae98; --muted2:#7c775f;
+    --gold:#9d947a; --gold2:#bfb499; --goldline:rgba(165,156,128,.26);
+    --green:#6fae52; --red:#e06a6a;
+    --glow:0 40px 100px -40px rgba(0,0,0,.92);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+    line-height:1.7;overflow-x:hidden;min-height:100vh;position:relative;
+    background-image:
+      radial-gradient(75vw 60vw at 84% -10%,rgba(132,120,82,.1),transparent 58%),
+      radial-gradient(55vw 55vw at 2% 2%,rgba(54,54,36,.16),transparent 55%),
+      linear-gradient(180deg,#111209,#0a0b07);
+    background-attachment:fixed;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/></svg>");
+    opacity:.03;mix-blend-mode:overlay}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;
+    background:radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(2,6,4,.55) 100%)}
+
+  .kick{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 30px;position:relative;z-index:1}
+  .hr{height:1px;background:linear-gradient(90deg,transparent,var(--goldline),transparent);margin:32px 0;opacity:.7}
+  .rise{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.28s}.d4{animation-delay:.42s}.d5{animation-delay:.55s}
+
+  /* TOP BAR */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0 8px}
+  .stamp{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.22em;font-size:12px;color:var(--red);
+    border:1.5px solid rgba(224,106,106,.5);padding:7px 14px;border-radius:5px;transform:rotate(-3deg);
+    text-transform:uppercase;box-shadow:inset 0 0 14px rgba(224,106,106,.1)}
+  .agency{display:flex;align-items:center;gap:16px}
+  .agency .txt{text-align:left}
+  .agency .ar{font-weight:800;font-size:18px}
+  .agency .en{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.24em;color:var(--muted2)}
+  .seal{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:21px;color:var(--gold2);position:relative;
+    background:radial-gradient(circle at 50% 35%,rgba(165,156,128,.18),transparent 70%);
+    box-shadow:0 0 0 6px rgba(165,156,128,.04),inset 0 0 22px rgba(165,156,128,.1)}
+  .seal::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px dashed rgba(165,156,128,.35)}
+  .caserow{display:flex;gap:26px;justify-content:flex-end;flex-wrap:wrap;color:var(--muted2);
+    font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding-bottom:4px}
+  .caserow b{color:var(--gold2);font-weight:600}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:310px 1fr;gap:34px;align-items:stretch;padding:26px 0 8px}
+  .portrait{position:relative;border-radius:7px;overflow:hidden;border:1px solid var(--goldline);
+    min-height:400px;background:
+      radial-gradient(120% 85% at 70% 0%,rgba(120,98,46,.5),transparent 60%),
+      linear-gradient(160deg,#2a2614,#10120b);
+    display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+  .portrait::before{content:"";position:absolute;inset:0;z-index:2;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);opacity:.5}
+  .portrait .corner{position:absolute;width:26px;height:26px;border:2px solid var(--gold);z-index:3;opacity:.7}
+  .portrait .c1{top:12px;right:12px;border-left:0;border-bottom:0}
+  .portrait .c2{top:12px;left:12px;border-right:0;border-bottom:0}
+  .portrait .c3{bottom:12px;right:12px;border-left:0;border-top:0}
+  .portrait .c4{bottom:12px;left:12px;border-right:0;border-top:0}
+  .portrait .silh{position:absolute;inset:0;z-index:0;background:radial-gradient(60% 55% at 50% 30%,rgba(120,105,66,.4),transparent 62%)}
+  .portrait .char{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:1;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+  .portrait .prep{position:relative;z-index:3;padding:20px;background:linear-gradient(0deg,rgba(5,8,4,.95),transparent)}
+  .portrait .prep .k{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase}
+  .portrait .prep .n{font-family:'Oswald',sans-serif;font-weight:700;font-size:27px;letter-spacing:.06em;margin-top:3px}
+  .portrait .prep .role{font-size:12px;color:var(--gold2);margin-top:2px}
+  .idrow{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .idrow .idval{font-family:'Oswald',sans-serif;font-size:12px;color:var(--muted);letter-spacing:.03em;direction:ltr}
+  .copybtn{cursor:pointer;border:1px solid var(--goldline);background:var(--panel2);color:var(--gold2);border-radius:5px;
+    padding:5px 11px;font-size:11.5px;font-family:inherit;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+  .copybtn:hover{border-color:var(--gold);color:var(--ink)}
+
+  .hero-main{display:flex;flex-direction:column;justify-content:center;padding-bottom:6px}
+  .hero-main .line{display:flex;align-items:center;gap:12px;justify-content:flex-start}
+  .hero-main .line .dash{width:44px;height:1px;background:var(--gold);opacity:.7}
+  .hero-main .sub-en{font-family:'Oswald',sans-serif;letter-spacing:.26em;font-size:13px;color:var(--muted);margin:15px 0 16px;text-transform:uppercase}
+  h1{font-size:clamp(32px,5vw,58px);font-weight:900;line-height:1.12;letter-spacing:-.6px;
+    background:linear-gradient(180deg,#fdfaf0,#e3d6b4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-main .desc{color:var(--muted);font-size:16px;margin:18px 0 22px;max-width:580px}
+  .status{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--green);
+    border:1px solid rgba(111,174,82,.4);background:rgba(111,174,82,.08);padding:11px 22px;border-radius:6px;align-self:flex-start}
+  .status .d{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 22px var(--green)}}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:8px 0 4px}
+  .stat{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);
+    border-radius:7px;padding:30px 26px;text-align:center;position:relative;overflow:hidden;transition:.3s}
+  .stat::before{content:"";position:absolute;top:0;right:0;left:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.22}
+  .stat::after{content:"";position:absolute;inset:8px;border:1px solid var(--goldline);border-radius:3px;pointer-events:none}
+  .stat:hover{transform:translateY(-4px);border-color:var(--goldline)}
+  .stat .big{font-weight:900;font-size:42px;color:var(--gold2);line-height:1;letter-spacing:-1px}
+  .stat .big.txt{font-size:28px;color:var(--ink);letter-spacing:0}
+  .stat .lbl{color:var(--muted);font-size:14px;margin-top:11px}
+  .frameticks{position:relative}
+  .frameticks>.tk{position:absolute;width:13px;height:13px;border:1.5px solid var(--gold2);opacity:.38;z-index:4;pointer-events:none}
+  .frameticks>.tk.t1{top:12px;right:12px;border-left:0;border-bottom:0}
+  .frameticks>.tk.t2{top:12px;left:12px;border-right:0;border-bottom:0}
+  .frameticks>.tk.t3{bottom:12px;right:12px;border-left:0;border-top:0}
+  .frameticks>.tk.t4{bottom:12px;left:12px;border-right:0;border-top:0}
+
+  .oplog-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .oplog-head .counter{font-family:'Oswald',sans-serif;font-weight:700;font-size:46px;color:var(--ink);line-height:1;transition:.3s}
+  .oplog-head .counter span{color:var(--muted2);font-size:22px;font-weight:300}
+  .oplog-head h2{font-size:clamp(26px,4vw,40px);font-weight:900}
+  .oplog-head .hint{color:var(--muted);font-size:14px;margin-top:6px}
+
+  /* VIEWER */
+  .viewer{display:grid;grid-template-columns:1.3fr 1fr;margin-top:26px;border:1px solid var(--goldline);
+    border-radius:8px;overflow:hidden;background:var(--panel);box-shadow:var(--glow);min-height:440px;position:relative}
+  .viewer::after{content:"";position:absolute;inset:9px;border:1px solid var(--goldline);border-radius:4px;pointer-events:none;z-index:6}
+  .shot{position:relative;min-height:440px;background-size:cover;background-position:center;transition:.6s ease}
+  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,28,18,.72),transparent 48%)}
+  .shot::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:3;
+    background:linear-gradient(90deg,transparent,rgba(165,156,128,.9),transparent);animation:scan 6s linear infinite;opacity:.25}
+  @keyframes scan{0%{top:0}100%{top:100%}}
+  .shot .num{position:absolute;top:18px;left:18px;z-index:4;font-family:'Oswald',sans-serif;font-weight:700;
+    font-size:13px;letter-spacing:.2em;color:#0d0f0b;background:var(--gold2);padding:6px 13px;border-radius:5px}
+  .shot .live{position:absolute;bottom:18px;left:18px;z-index:4;display:flex;align-items:center;gap:7px;
+    font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.22em;color:#fff;background:rgba(10,14,8,.6);
+    padding:6px 13px;border-radius:5px;backdrop-filter:blur(4px)}
+  .shot .live b{width:7px;height:7px;border-radius:50%;background:#ff5252;box-shadow:0 0 8px #ff5252;animation:bl 1.4s infinite}
+  @keyframes bl{50%{opacity:.3}}
+  .shot .cap{position:absolute;bottom:0;left:0;right:0;z-index:3;padding:10px 16px 10px 90px;font-size:11.5px;color:#d8dcc9;text-align:right;background:linear-gradient(0deg,rgba(10,14,8,.9),transparent)}
+  .vtext{padding:36px 36px 32px;display:flex;flex-direction:column;position:relative}
+  .vtext .vk{font-family:'Oswald',sans-serif;letter-spacing:.24em;font-size:11px;color:var(--gold);text-transform:uppercase}
+  .vtext h3{font-size:26px;font-weight:900;margin:9px 0 15px}
+  .vtext p{color:var(--muted);font-size:15px;flex:1}
+  .vmeta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .vmeta .m{font-size:12.5px;color:var(--ink);background:var(--panel2);border:1px solid var(--line2);padding:8px 14px;border-radius:5px}
+  .vmeta .m b{color:var(--gold2)}
+  .fade{animation:fin .5s ease}@keyframes fin{from{opacity:0;transform:translateX(8px)}to{opacity:1}}
+  .vfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+  .nextbtn{display:inline-flex;align-items:center;gap:9px;font-family:inherit;font-weight:700;font-size:13.5px;
+    color:var(--ink);background:var(--panel2);border:1px solid var(--goldline);padding:11px 20px;border-radius:5px;cursor:pointer;transition:.22s}
+  .nextbtn:hover{border-color:var(--gold);color:var(--gold2)} .nextbtn span{font-size:16px}
+  .vtag{font-size:12px;color:var(--muted2)}
+  .disc{text-align:center;color:var(--muted2);font-size:12px;margin:18px 0 2px}
+
+  /* STRIP */
+  .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+  .cell{position:relative;display:flex;align-items:stretch;border:1px solid var(--line2);border-radius:7px;
+    overflow:hidden;cursor:pointer;height:114px;background:var(--panel);transition:.28s}
+  .cell .thumb{width:38%;flex-shrink:0;background-size:cover;background-position:center;position:relative}
+  .cell .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,transparent 0,var(--panel) 94%)}
+  .cell .meta{flex:1;min-width:0;padding:14px 16px 14px 24px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .cell .meta .cn{font-family:'Oswald',sans-serif;font-size:11px;color:var(--gold2);letter-spacing:.18em}
+  .cell .meta .t{font-weight:800;font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cell .chev{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted2);font-size:16px;transition:.25s}
+  .cell:hover{transform:translateY(-3px);border-color:var(--gold)} .cell:hover .chev{color:var(--gold2);left:9px}
+  .cell.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(165,156,128,.3);background:var(--panel2)} .cell.active .chev{color:var(--gold2)}
+
+  /* ATTACHMENTS GALLERY */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  .gitem{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel);position:relative}
+  .gitem .gimg{height:230px;background-size:cover;background-position:center}
+  .gitem .gbar{display:flex;align-items:center;gap:12px;padding:16px 18px;border-top:1px solid var(--line2)}
+  .gitem .gnum{width:30px;height:30px;flex-shrink:0;display:grid;place-items:center;border:1px solid var(--goldline);border-radius:4px;font-family:'Oswald',sans-serif;font-size:11px;color:var(--gold2)}
+  .gitem .gcap{font-size:13.5px;color:var(--muted)}
+  .gitem .gcap b{color:var(--ink);display:block;font-size:14px;margin-bottom:2px}
+
+  /* REPORT BLOCKS */
+  .report-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+  .sblock{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:28px 30px;position:relative}
+  .sblock::after{content:"";position:absolute;inset:8px;border:1px solid var(--goldline);border-radius:3px;pointer-events:none}
+  .sb-head{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+  .sb-head h4{font-size:19px;font-weight:900;white-space:nowrap}
+  .numtag{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border:1px solid var(--goldline);border-radius:4px;font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;color:var(--gold2)}
+  .sbline{flex:1;height:1px;background:linear-gradient(90deg,var(--goldline),transparent)}
+  .sbtext{color:var(--muted);font-size:15px;line-height:1.95}
+  .sblist{list-style:none;display:flex;flex-direction:column;gap:13px}
+  .sblist li{display:flex;gap:11px;color:var(--muted);font-size:14.5px}
+  .sblist li::before{content:"";width:7px;height:7px;margin-top:8px;flex-shrink:0;transform:rotate(45deg);background:var(--gold2);opacity:.8}
+  .inforow{padding:14px 2px;border-bottom:1px solid var(--line2)}
+  .inforow:last-child{border-bottom:0}
+  .inforow .l{font-size:13px;color:var(--muted2)}
+  .inforow .v{font-size:15.5px;font-weight:800;margin-top:5px}
+  .inforow .v.na{color:var(--muted)}
+
+  .opfile{margin:40px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    border:1px solid var(--line);border-radius:7px;padding:22px 28px;background:var(--panel);flex-wrap:wrap;position:relative}
+  .opfile::after{content:"";position:absolute;inset:7px;border:1px solid var(--goldline);border-radius:3px;pointer-events:none}
+  .opfile .l{font-family:'Oswald',sans-serif;letter-spacing:.22em;font-size:12px;color:var(--muted);text-transform:uppercase}
+  .opfile .r{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .opfile .tag{font-family:'Oswald',sans-serif;font-weight:700;color:var(--gold2);border:1px solid var(--line);padding:8px 16px;border-radius:5px;letter-spacing:.14em;font-size:14px}
+  .foot{text-align:center;color:var(--muted2);font-size:12px;padding:16px 0 42px;letter-spacing:.04em}
+
+  /* INTRO */
+  #intro{position:fixed;inset:0;z-index:3000;overflow:hidden;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 46%,#2a1d08 0%,#130d05 46%,#070503 100%);transition:opacity .9s ease,visibility .9s}
+  #intro.hide{opacity:0;visibility:hidden}
+  #intro .stars{position:absolute;inset:0;z-index:0}
+  #intro .vig{position:absolute;inset:0;z-index:1;background:radial-gradient(130% 100% at 50% 50%,transparent 42%,rgba(0,0,0,.72))}
+  .intro-wrap{position:relative;z-index:2;text-align:center;padding:20px}
+  .intro-logo{width:min(44vw,310px);filter:drop-shadow(0 0 45px rgba(216,178,95,.4));
+    animation:logoIn 1.5s cubic-bezier(.2,.8,.2,1) both, logoFloat 6s ease-in-out 1.5s infinite}
+  @keyframes logoIn{0%{opacity:0;transform:scale(.72) translateY(14px)}100%{opacity:1;transform:none}}
+  @keyframes logoFloat{50%{transform:translateY(-10px)}}
+  .intro-ring{position:absolute;left:50%;top:44%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;
+    border:1px solid rgba(216,178,95,.3);z-index:2;animation:ringPulse 3.4s ease-out infinite;pointer-events:none}
+  @keyframes ringPulse{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.55);opacity:0}}
+  .intro-sub{margin-top:30px;opacity:0;animation:fadeUp 1s ease 1.1s forwards}
+  .intro-sub .t1{font-family:'Oswald',sans-serif;letter-spacing:.32em;font-size:14px;color:var(--gold2);text-transform:uppercase}
+  .intro-sub .t2{font-family:'Oswald',sans-serif;letter-spacing:.18em;font-size:11px;color:var(--muted2);margin-top:7px;text-transform:uppercase}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .enter-btn{margin-top:34px;opacity:0;animation:fadeUp 1s ease 1.5s forwards;cursor:pointer;font-family:inherit;font-weight:800;
+    font-size:15px;color:#120d05;background:linear-gradient(180deg,#e8cd82,#c6a24a);border:0;padding:14px 42px;border-radius:7px;
+    letter-spacing:.02em;transition:.25s;box-shadow:0 14px 34px -14px rgba(216,178,95,.6)}
+  .enter-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .sound-btn{position:absolute;top:24px;right:26px;z-index:4;cursor:pointer;font-family:'Oswald',sans-serif;letter-spacing:.14em;
+    font-size:12px;color:var(--gold2);background:rgba(20,16,8,.5);border:1px solid var(--goldline);padding:10px 18px;border-radius:6px;
+    text-transform:uppercase;transition:.2s;display:flex;align-items:center;gap:8px}
+  .sound-btn:hover{border-color:var(--gold);color:#fff}
+
+  @media(max-width:960px){
+    .hero{grid-template-columns:1fr} .portrait{min-height:300px}
+    .viewer{grid-template-columns:1fr} .shot{min-height:260px}
+    .strip{grid-template-columns:repeat(2,1fr)} .stats{grid-template-columns:1fr}
+    .topbar{flex-wrap:wrap} .report-grid,.gallery{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- INTRO / شاشة الدخول -->
+<div id="intro">
+  <canvas class="stars" id="stars"></canvas>
+  <div class="vig"></div>
+  <button class="sound-btn" id="soundBtn" onclick="toggleSound(event)"><span>🔊</span> تشغيل الصوت / ENABLE SOUND</button>
+  <span class="intro-ring"></span>
+  <div class="intro-wrap">
+    <img class="intro-logo" src="logo.png" alt="Nighthawk Intelligence Agency" />
+    <div class="intro-sub">
+      <div class="t1">Nighthawk Intelligence Agency</div>
+      <div class="t2">Classified Operation File · Information Is Power</div>
+    </div>
+    <button class="enter-btn" onclick="enterReport()">دخول الملف ›</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="topbar rise d1">
+    <div class="stamp">● سري للغاية · TOP SECRET</div>
+    <div class="agency">
+      <div class="txt">
+        <div class="ar">وكالة الشؤون الدولية</div>
+        <div class="en">International Affairs Agency</div>
+      </div>
+      <div class="seal">IAA</div>
+    </div>
+  </div>
+  <div class="caserow rise d1">
+    <span>Case No. <b>IAA-02</b></span>
+    <span>Classification <b style="color:var(--red)">Top Secret</b></span>
+    <span>Location <b>Military Airport</b></span>
+    <span>Status <b style="color:var(--green)">Closed</b></span>
+  </div>
+  <div class="hr"></div>
+
+  <div class="hero">
+    <div class="portrait rise d2">
+      <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      <div class="silh"></div>
+      <img class="char" src="char.png" alt="Robert Ather" />
+      <div class="prep">
+        <div class="k">Report Prepared By</div>
+        <div class="n">ROBERT ATHER</div>
+        <div class="role">ضابط ميداني — جهاز الاستخبارات والعمليات الخاصة</div>
+        <div class="idrow">
+          <span class="idval" id="idval">868984713572909076</span>
+          <button class="copybtn" id="copybtn" onclick="copyID()">⧉ نسخ الآيدي</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-main rise d3">
+      <div class="line"><span class="dash"></span><span class="kick">إدارة التقارير العملياتية</span></div>
+      <div class="sub-en">Military Airport / Incident Report</div>
+      <h1>ضبط معدات ومروحيات<br>عسكرية غير مصرح بها</h1>
+      <p class="desc">تقرير استخباراتي يوثّق مجريات العملية ونتائجها حسب وصف الحالة.</p>
+      <div class="status"><span class="d"></span> العملية مكتملة بنجاح</div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="stats rise d3">
+    <div class="stat frameticks"><span class="tk t1"></span><span class="tk t2"></span><span class="tk t3"></span><span class="tk t4"></span><div class="big">02</div><div class="lbl">المروحيات المضبوطة</div></div>
+    <div class="stat frameticks"><span class="tk t1"></span><span class="tk t2"></span><span class="tk t3"></span><span class="tk t4"></span><div class="big txt">معدات حربية</div><div class="lbl">طبيعة المضبوطات</div></div>
+    <div class="stat frameticks"><span class="tk t1"></span><span class="tk t2"></span><span class="tk t3"></span><span class="tk t4"></span><div class="big txt">استخباراتية</div><div class="lbl">طبيعة العملية</div></div>
+  </div>
+
+  <div class="oplog rise d4">
+    <div class="hr"></div>
+    <div class="oplog-head">
+      <div>
+        <div class="kick">Case File / Visual Record</div>
+        <h2 style="margin-top:8px">مجريات العملية</h2>
+        <div class="hint">اختر أي مرحلة عشان تطلع لك تفاصيلها والصورة الخاصة فيها.</div>
+      </div>
+      <div class="counter" id="counter">01 <span>/ 05</span></div>
+    </div>
+
+    <div class="viewer">
+      <div class="shot" id="shot">
+        <span class="num" id="shot-num">المرحلة 01</span>
+        <span class="live"><b></b> VISUAL RECORD</span>
+        <span class="cap" id="shot-cap"></span>
+      </div>
+      <div class="vtext">
+        <div class="vk" id="v-k"></div>
+        <h3 id="v-title"></h3>
+        <p id="v-desc"></p>
+        <div class="vmeta" id="v-meta"></div>
+        <div class="vfoot">
+          <button class="nextbtn" onclick="nextStage()">المرحلة التالية <span>›</span></button>
+          <span class="vtag">حسب وصف الحالة</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="disc">الصور رسوم/لقطات توضيحية داخل عالم اللعب (RP) لتوثيق مجريات العملية.</div>
+
+    <div class="strip" id="strip"></div>
+  </div>
+
+  <!-- REPORT + INFO -->
+  <div class="report-grid">
+    <div class="sblock">
+      <div class="sb-head"><h4>نتائج العملية</h4><span class="numtag">03</span><span class="sbline"></span></div>
+      <ul class="sblist">
+        <li>إلقاء القبض على جميع المتورطين.</li>
+        <li>ضبط ومصادرة مروحيتين عسكريتين.</li>
+        <li>مصادرة كميات كبيرة من المعدات والتجهيزات الحربية.</li>
+        <li>فرض السيطرة الأمنية الكاملة على الموقع.</li>
+        <li>نقل المتهمين وإيداعهم في السجن المركزي.</li>
+      </ul>
+    </div>
+    <div class="sblock">
+      <div class="sb-head"><h4>معلومات القضية</h4><span class="numtag">02</span><span class="sbline"></span></div>
+      <div class="inforow"><div class="l">التصنيف الأمني</div><div class="v" style="color:var(--red)">سري للغاية · TOP SECRET</div></div>
+      <div class="inforow"><div class="l">عنوان القضية</div><div class="v">ضبط معدات ومروحيات عسكرية غير مصرح بها</div></div>
+      <div class="inforow"><div class="l">موقع العملية</div><div class="v">المطار الحربي</div></div>
+      <div class="inforow"><div class="l">الجهات المشاركة</div><div class="v">جهاز الاستخبارات – فرقة المداهمة</div></div>
+      <div class="inforow"><div class="l">حالة العملية</div><div class="v" style="color:var(--green)">مكتملة بنجاح</div></div>
+    </div>
+  </div>
+
+  <!-- RECOMMENDATIONS -->
+  <div class="report-grid" style="grid-template-columns:1fr">
+    <div class="sblock">
+      <div class="sb-head"><h4>التوصيات الاستخباراتية</h4><span class="numtag">05</span><span class="sbline"></span></div>
+      <p class="sbtext">استكمال التحقيقات مع المتهمين للكشف عن مصدر المعدات العسكرية والجهات المسؤولة عن نقلها، والتحقق من ارتباط المتورطين بأي تنظيمات إجرامية أو شبكات تهريب عسكرية.</p>
+    </div>
+  </div>
+
+  <div class="opfile">
+    <div class="l">Operation File</div>
+    <div class="r"><span class="tag">IAA / 02</span><span class="tag">MILITARY AIRPORT</span></div>
+  </div>
+  <div class="foot">© وكالة الشؤون الدولية · تقرير عملياتي</div>
+</div>
+
+<script>
+const stages=[
+  {n:'01',title:'الرصد الاستخباراتي',k:'Stage 01 — Intel',img:'heli.jpg',cap:'رصد المروحيتين العسكريتين داخل المطار',
+   desc:'أثناء قيام عناصر جهاز الاستخبارات بجولة ميدانية اعتيادية، تم رصد مروحيتين عسكريتين داخل المطار، مما أثار الاشتباه حول أسباب تواجدهما وطبيعة الأنشطة القائمة في الموقع. وعلى إثر ذلك، تم تحديد الإحداثيات الجغرافية للموقع وتوثيق المروحيات بالصور، ورفع بلاغ أمني عاجل إلى فرقة المداهمة للتحقق من النشاط المشبوه.',
+   meta:[['الموقع','المطار'],['الحالة','نشاط مشبوه'],['الإجراء','بلاغ عاجل']]},
+  {n:'02',title:'تنفيذ العملية الأمنية',k:'Stage 02 — Raid',img:'opsmap.svg',cap:'مخطط الموقع ومسار المداهمة',
+   desc:'عند وصول فرقة المداهمة بالتنسيق مع عناصر جهاز الاستخبارات، تم رصد مجموعة من الأشخاص المسلحين أثناء قيامهم بنقل كميات كبيرة من المعدات والتجهيزات الحربية غير المصرح بها. وبناءً على المعلومات الاستخباراتية، تم اتخاذ الإجراءات الأمنية اللازمة ومداهمة الموقع والسيطرة عليه بالكامل، وإلقاء القبض على جميع المتورطين ومصادرة المعدات والمروحيات العسكرية.',
+   meta:[['الفرقة','مداهمة'],['المسلحون','تمت السيطرة'],['النتيجة','سيطرة كاملة']]},
+  {n:'03',title:'نتائج العملية',k:'Stage 03 — Outcome',img:'manifest.svg',cap:'جرد المضبوطات: مروحيتان ومعدات حربية',
+   desc:'أسفرت العملية عن إلقاء القبض على جميع المتورطين، وضبط ومصادرة مروحيتين عسكريتين إلى جانب كميات كبيرة من المعدات والتجهيزات الحربية، وفرض السيطرة الأمنية الكاملة على الموقع، ثم نقل المتهمين وإيداعهم في السجن المركزي.',
+   meta:[['القبض','جميع المتورطين'],['المروحيات','2'],['المتهمون','السجن المركزي']]},
+  {n:'04',title:'الأدلة والمرفقات',k:'Stage 04 — Evidence',img:'map.jpg',cap:'توثيق الموقع الجغرافي والإحداثيات',
+   desc:'تتضمن مرفقات القضية صورة استخباراتية توثّق المروحيتين العسكريتين داخل المطار، وصورة ثانية توثّق الموقع الجغرافي والإحداثيات المرصودة أثناء الجولة الميدانية — وكلاهما معتمد ضمن أدلة الحالة.',
+   meta:[['المرفق ١','المروحيات'],['المرفق ٢','الإحداثيات']]},
+  {n:'05',title:'التوصيات الاستخباراتية',k:'Stage 05 — Recommendations',img:'surv.svg',cap:'مسح ومتابعة استخباراتية للموقع',
+   desc:'استكمال التحقيقات مع المتهمين للكشف عن مصدر المعدات العسكرية والجهات المسؤولة عن نقلها، والتحقق من ارتباط المتورطين بأي تنظيمات إجرامية أو شبكات تهريب عسكرية.',
+   meta:[['التحقيق','مستمر'],['الهدف','مصدر المعدات']]},
+];
+let active=0;
+const shot=document.getElementById('shot'),shotNum=document.getElementById('shot-num'),shotCap=document.getElementById('shot-cap'),
+      counter=document.getElementById('counter'),vK=document.getElementById('v-k'),vTitle=document.getElementById('v-title'),
+      vDesc=document.getElementById('v-desc'),vMeta=document.getElementById('v-meta'),strip=document.getElementById('strip'),vtext=document.querySelector('.vtext');
+function render(i){
+  active=i;const s=stages[i];
+  counter.innerHTML=`${s.n} <span>/ 05</span>`;
+  shotNum.textContent='المرحلة '+s.n;
+  shot.style.backgroundImage=`url("${s.img}")`;
+  shotCap.textContent=s.cap;
+  vK.textContent=s.k;vTitle.textContent=s.title;vDesc.textContent=s.desc;
+  vMeta.innerHTML=s.meta.map(m=>`<div class="m"><b>${m[0]}:</b> ${m[1]}</div>`).join('');
+  vtext.classList.remove('fade');void vtext.offsetWidth;vtext.classList.add('fade');
+  document.querySelectorAll('.cell').forEach((c,ci)=>c.classList.toggle('active',ci===i));
+}
+strip.innerHTML=stages.map((s,i)=>`
+  <div class="cell" onclick="render(${i})">
+    <div class="thumb" style="background-image:url('${s.img}')"></div>
+    <div class="meta"><span class="cn">${s.n}</span><span class="t">${s.title}</span></div>
+    <span class="chev">‹</span>
+  </div>`).join('');
+function nextStage(){render((active+1)%stages.length);}
+
+/* ---------- INTRO: starfield + enter + sound ---------- */
+(function(){
+  const cv=document.getElementById('stars'); if(!cv) return;
+  const ctx=cv.getContext('2d'); let stars=[],raf,running=true;
+  function resize(){cv.width=innerWidth;cv.height=innerHeight;stars=[];
+    const n=Math.min(170,Math.floor(innerWidth*innerHeight/9000));
+    for(let i=0;i<n;i++)stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,
+      r:Math.random()*1.5+.3,a:Math.random(),sp:Math.random()*.02+.004,dy:Math.random()*.12+.02});}
+  function loop(){ if(!running)return;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(const s of stars){s.a+=s.sp;const al=.35+Math.abs(Math.sin(s.a))*.6;
+      s.y+=s.dy; if(s.y>cv.height){s.y=0;s.x=Math.random()*cv.width;}
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);
+      ctx.fillStyle='rgba(216,198,150,'+al.toFixed(2)+')';ctx.fill();}
+    raf=requestAnimationFrame(loop);}
+  resize();loop();addEventListener('resize',resize);
+  window.__stopStars=()=>{running=false;cancelAnimationFrame(raf);};
+})();
+
+function enterReport(){
+  const it=document.getElementById('intro'); if(!it)return;
+  it.classList.add('hide');
+  if(window.__stopStars) setTimeout(window.__stopStars,900);
+  setTimeout(()=>{it.style.display='none';},950);
+}
+
+let __audioCtx=null,__nodes=null;
+function toggleSound(e){
+  if(e) e.stopPropagation();
+  const btn=document.getElementById('soundBtn');
+  try{
+    if(!__audioCtx){
+      const AC=window.AudioContext||window.webkitAudioContext; __audioCtx=new AC();
+      const g=__audioCtx.createGain(); g.gain.value=0; g.connect(__audioCtx.destination);
+      const o1=__audioCtx.createOscillator(); o1.type='sine'; o1.frequency.value=58;
+      const o2=__audioCtx.createOscillator(); o2.type='sine'; o2.frequency.value=87;
+      const lp=__audioCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=320;
+      o1.connect(lp); o2.connect(lp); lp.connect(g); o1.start(); o2.start();
+      __nodes={g};
+      g.gain.linearRampToValueAtTime(0.06,__audioCtx.currentTime+1.2);
+      btn.innerHTML='<span>🔈</span> إيقاف الصوت / MUTE';
+    } else {
+      const on=__nodes.g.gain.value>0.001;
+      __nodes.g.gain.linearRampToValueAtTime(on?0:0.06,__audioCtx.currentTime+.4);
+      btn.innerHTML = on ? '<span>🔊</span> تشغيل الصوت / ENABLE SOUND' : '<span>🔈</span> إيقاف الصوت / MUTE';
+    }
+  }catch(err){}
+}
+document.getElementById('intro').addEventListener('click',function(ev){
+  if(ev.target.closest('.sound-btn'))return;
+  enterReport();
+});
+function copyID(){
+  const id=document.getElementById('idval').textContent.trim();
+  const btn=document.getElementById('copybtn');
+  const done=()=>{const t=btn.textContent;btn.textContent='✓ تم النسخ';setTimeout(()=>btn.textContent=t,1400);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(id).then(done).catch(fallback);}
+  else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=id;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}
+}
+render(0);
+</script>
+</body>
+</html>

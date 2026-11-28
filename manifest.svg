@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="monospace">
+<rect width="1200" height="700" fill="#0f130c"/>
+<g stroke="#a59c80" stroke-opacity=".1"><line x1="0" y1="175" x2="1200" y2="175"/><line x1="0" y1="350" x2="1200" y2="350"/><line x1="0" y1="525" x2="1200" y2="525"/><line x1="600" y1="0" x2="600" y2="700"/></g>
+<text x="44" y="60" fill="#bfb499" font-size="20" letter-spacing="3">SEIZED — EVIDENCE MANIFEST</text>
+<!-- helicopters top-view -->
+<g transform="translate(300,330)" stroke="#a59c80" stroke-opacity=".5" fill="#20261a">
+<g><ellipse cx="0" cy="0" rx="40" ry="90"/><rect x="-6" y="-150" width="12" height="150"/><rect x="-6" y="80" width="12" height="80"/>
+<line x1="-150" y1="-30" x2="150" y2="-30" stroke="#bfb499" stroke-opacity=".55" stroke-width="4"/><line x1="-150" y1="30" x2="150" y2="30" stroke="#bfb499" stroke-opacity=".55" stroke-width="4"/><circle cx="0" cy="-30" r="8" fill="#bfb499"/></g>
+<g transform="translate(0,0)"/></g>
+<text x="300" y="560" fill="#b3ae98" font-size="20" text-anchor="middle">02 × MILITARY HELICOPTER</text>
+<!-- crates grid -->
+<g transform="translate(680,150)">
+<g fill="#20261a" stroke="#a59c80" stroke-opacity=".4">
+<rect x="0" y="0" width="110" height="110"/><rect x="130" y="0" width="110" height="110"/><rect x="260" y="0" width="110" height="110"/>
+<rect x="0" y="130" width="110" height="110"/><rect x="130" y="130" width="110" height="110"/><rect x="260" y="130" width="110" height="110"/></g>
+<g stroke="#e06a6a" stroke-opacity=".6" stroke-width="2">
+<path d="M0 0 l110 110 M110 0 l-110 110"/><path d="M130 0 l110 110 M240 0 l-110 110"/><path d="M260 0 l110 110 M370 0 l-110 110"/>
+<path d="M0 130 l110 110 M110 130 l-110 110"/><path d="M130 130 l110 110 M240 130 l-110 110"/><path d="M260 130 l110 110 M370 130 l-110 110"/></g>
+</g>
+<text x="865" y="430" fill="#b3ae98" font-size="20" text-anchor="middle">CRATES · MILITARY EQUIPMENT</text>
+<!-- evidence tags -->
+<g transform="translate(680,480)" font-size="18" fill="#b3ae98">
+<g fill="#6fae52"><circle cx="12" cy="0" r="10"/><path d="M6 0 l4 5 l8 -10" stroke="#0f130c" stroke-width="2.5" fill="none"/></g><text x="34" y="6">EVIDENCE LOGGED</text>
+<g transform="translate(0,40)"><g fill="#6fae52"><circle cx="12" cy="0" r="10"/><path d="M6 0 l4 5 l8 -10" stroke="#0f130c" stroke-width="2.5" fill="none"/></g><text x="34" y="6">CHAIN OF CUSTODY</text></g>
+<g transform="translate(0,80)"><g fill="#6fae52"><circle cx="12" cy="0" r="10"/><path d="M6 0 l4 5 l8 -10" stroke="#0f130c" stroke-width="2.5" fill="none"/></g><text x="34" y="6">SUSPECTS DETAINED</text></g>
+</g>
+<g stroke="#bfb499" stroke-opacity=".6" stroke-width="2" fill="none"><path d="M40 40 h26 M40 40 v26"/><path d="M1160 40 h-26 M1160 40 v26"/><path d="M40 660 h26 M40 660 v-26"/><path d="M1160 660 h-26 M1160 660 v-26"/></g>
+</svg>

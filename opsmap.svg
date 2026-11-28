@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="monospace">
+<rect width="1200" height="700" fill="#0f130c"/>
+<g stroke="#a59c80" stroke-opacity=".1"><g id="gr"/>
+<line x1="0" y1="140" x2="1200" y2="140"/><line x1="0" y1="280" x2="1200" y2="280"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="560" x2="1200" y2="560"/>
+<line x1="200" y1="0" x2="200" y2="700"/><line x1="400" y1="0" x2="400" y2="700"/><line x1="600" y1="0" x2="600" y2="700"/><line x1="800" y1="0" x2="800" y2="700"/><line x1="1000" y1="0" x2="1000" y2="700"/></g>
+<!-- runway -->
+<g transform="rotate(-18 600 380)"><rect x="150" y="350" width="760" height="70" fill="#20261a" stroke="#a59c80" stroke-opacity=".3"/>
+<line x1="170" y1="385" x2="890" y2="385" stroke="#bfb499" stroke-opacity=".5" stroke-width="3" stroke-dasharray="34 26"/></g>
+<!-- helipads -->
+<g stroke="#6fae52" stroke-opacity=".8" fill="none" stroke-width="2"><circle cx="760" cy="250" r="42"/><text x="760" y="262" fill="#6fae52" font-size="34" text-anchor="middle" stroke="none">H</text>
+<circle cx="880" cy="320" r="42"/><text x="880" y="332" fill="#6fae52" font-size="34" text-anchor="middle" stroke="none">H</text></g>
+<!-- crates -->
+<g fill="#2a3220" stroke="#a59c80" stroke-opacity=".35"><rect x="980" y="430" width="48" height="48"/><rect x="1032" y="430" width="48" height="48"/><rect x="980" y="482" width="48" height="48"/><rect x="1032" y="482" width="48" height="48"/></g>
+<!-- raid route -->
+<path d="M120 640 C 300 560, 420 520, 620 430 S 760 320, 820 300" fill="none" stroke="#e06a6a" stroke-width="3" stroke-dasharray="12 10" stroke-opacity=".85"/>
+<g fill="#e06a6a"><polygon points="118,620 138,648 108,650"/></g>
+<!-- entry markers -->
+<g font-size="18" fill="#0f130c" font-weight="bold" text-anchor="middle">
+<g><polygon points="300,540 322,578 278,578" fill="#bfb499"/><text x="300" y="572">1</text></g>
+<g><polygon points="500,470 522,508 478,508" fill="#bfb499"/><text x="500" y="502">2</text></g>
+<g><polygon points="700,400 722,438 678,438" fill="#bfb499"/><text x="700" y="432">3</text></g></g>
+<!-- compass -->
+<g transform="translate(1110,110)" stroke="#bfb499" stroke-opacity=".6" fill="none"><circle r="34"/><polygon points="0,-30 8,0 0,6 -8,0" fill="#e06a6a" stroke="none"/><text x="0" y="-40" fill="#bfb499" font-size="16" text-anchor="middle" stroke="none">N</text></g>
+<text x="44" y="60" fill="#bfb499" font-size="20" letter-spacing="3">OPERATION MAP — MILITARY AIRPORT</text>
+<g stroke="#bfb499" stroke-opacity=".6" stroke-width="2" fill="none"><path d="M40 40 h26 M40 40 v26"/><path d="M1160 40 h-26 M1160 40 v26"/><path d="M40 660 h26 M40 660 v-26"/><path d="M1160 660 h-26 M1160 660 v-26"/></g>
+</svg>
